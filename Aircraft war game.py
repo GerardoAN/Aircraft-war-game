@@ -373,7 +373,7 @@ class Game:
                         self.state = STATE_PAUSED
                         self.sound_manager.play('click')
                     
-                    elif event.key == pygame.K_q or event.key == pygame.K_Q:
+                    elif event.key == pygame.K_q:
                         old_index = self.current_weapon_index
                         self.current_weapon_index = (self.current_weapon_index + 1) % len(self.weapons)
                         if old_index != self.current_weapon_index:
@@ -619,6 +619,22 @@ class Game:
                 y1 < y2 + h2 and y1 + h1 > y2)
     
     def update_game(self, current_time):
+        if self.hero:
+            keys = pygame.key.get_pressed()
+            move_speed = 6
+            
+            if keys[pygame.K_UP] or keys[pygame.K_w]:
+                self.hero.y -= move_speed
+            if keys[pygame.K_DOWN] or keys[pygame.K_s]:
+                self.hero.y += move_speed
+            if keys[pygame.K_LEFT] or keys[pygame.K_a]:
+                self.hero.x -= move_speed
+            if keys[pygame.K_RIGHT] or keys[pygame.K_d]:
+                self.hero.x += move_speed
+            
+            self.hero.x = max(0, min(self.hero.x, SCREEN_WIDTH - self.hero.width))
+            self.hero.y = max(0, min(self.hero.y, SCREEN_HEIGHT - self.hero.height))
+        
         if self.hero.invincible:
             if current_time - self.hero.invincible_start > self.hero.invincible_duration:
                 self.hero.invincible = False
