@@ -8,7 +8,7 @@ pygame.mixer.init()
 
 SCREEN_WIDTH = 400
 SCREEN_HEIGHT = 800
-
+ 
 STATE_MENU = 0
 STATE_PLAYING = 1
 STATE_PAUSED = 2
